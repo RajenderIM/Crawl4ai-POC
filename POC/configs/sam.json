@@ -1,0 +1,105 @@
+{
+  "site": {
+    "name": "CanadaBuys Merx Tenders",
+    "domain": "sam.gov",
+    "description": "Scraper for An official website of the United States government Sam.gov ."
+  },
+
+  "seed_urls": [
+    "https://sam.gov/"
+  ],
+
+  "global_c4ascript": {
+    "enabled": true,
+    "script": "WAIT `a[id=\"search\"]` 10 CLICK `a[id=\"search\"]` WAIT `input[id=\"formly_7_radio_keywordRadio_0_0\"]` 10 CLICK `input[id=\"formly_7_radio_keywordRadio_0_0\"]` WAIT `.search-list-layout` 10"
+  },
+
+  "pages": [
+    {
+      "page_type": "listing",
+
+      "url_pattern": [
+        "https://www.merx.com/public/solicitations/open*"
+      ],
+
+      "extraction": {
+        "strategy_priority": ["llm", "css"],
+
+        "llm": {
+          "provider": "openai/gpt-4o-mini",
+          "schema_name": "OpportunityLinks",
+          "input_format": "html",
+          "apply_chunking": true,
+          "extra_args": {
+            "temperature": 0,
+            "max_tokens": 1500
+          }
+        },
+
+        "css": {
+          "opportunityLinks": "a.search-result-title::attr(href)",
+          "nextPageLink": "a.next-page::attr(href)"
+        }
+      },
+
+      "pagination": {
+        "enabled": true,
+        "max_pages": 10,
+        "page_delay_seconds": 2
+      },
+
+      "c4ascript": {
+        "enabled": true,
+        "script": "WAIT `a[id=\"search\"]` 10 CLICK `a[id=\"search\"]` WAIT `input[id=\"formly_7_radio_keywordRadio_0_0\"]` 10 CLICK `input[id=\"formly_7_radio_keywordRadio_0_0\"]` WAIT `.search-list-layout` 10"
+      },
+
+      "wait_for_selector": "div.search-result-item",
+      "wait_timeout_seconds": 15,
+      "javascript_enabled": true
+    },
+
+    {
+      "page_type": "detail",
+
+      "url_pattern": [
+        "https://www.merx.com/public/solicitations/*"
+      ],
+
+      "extraction": {
+        "strategy_priority": ["llm", "css"],
+
+        "llm": {
+          "provider": "openai/gpt-4o-mini",
+          "schema_name": "Opportunity",
+          "input_format": "html",
+          "apply_chunking": false,
+          "extra_args": {
+            "temperature": 0
+          }
+        },
+
+        "css": {
+          "unique_id": "span.solicitation-number",
+          "title": "h1.solicitation-title",
+          "description": "div.solicitation-description",
+          "agency": "span.organization-name",
+          "deadline": "span.closing-date"
+        }
+      },
+
+      "pagination": {
+        "enabled": false
+      },
+
+      "c4ascript": {
+        "enabled": true,
+        "script": "WAIT `.app-solicitation-card-opps` 10"
+      },
+
+      "wait_for_selector": "div.solicitation-description",
+      "wait_timeout_seconds": 15,
+      "javascript_enabled": true,
+      "max_link": 10
+    }
+  ]
+}

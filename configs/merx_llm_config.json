@@ -1,0 +1,63 @@
+{
+  "name": "merx_open_solicitations",
+  "domain": "www.merx.com",
+  "description": "MERX open government solicitations",
+
+  "seed_urls": [
+    "https://www.merx.com/public/solicitations/open"
+  ],
+
+  "pages": [
+    {
+      "page_type": "directory",
+      "url_pattern": "https://www.merx.com/public/solicitations/open",
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {}
+      },
+      "javascript_enabled": true,
+      "wait_for_selector": "a[href*='/solicitation/']"
+    },
+
+    {
+      "page_type": "detail",
+      "url_pattern": "https://www.merx.com/solicitation/*",
+      "extraction": {
+        "method": "llm",
+        "instruction": "Extract full solicitation details from this MERX solicitation page. Return structured data strictly following the schema. If a field is missing, return null.",
+        "schema": {
+          "bid_number": "string - unique solicitation or reference number",
+          "title": "string - solicitation title",
+          "description": "string - full solicitation description",
+          "category": "string - category or type of solicitation",
+          "agency": "string - issuing organization or agency",
+          "posting_date": "date - posting or publish date in YYYY-MM-DD",
+          "closing_date": "date - bid closing date in YYYY-MM-DD",
+          "estimated_value": "string - estimated contract value",
+          "location": "string - location of work",
+          "contact_name": "string - contact person name",
+          "contact_email": "string - contact email",
+          "contact_phone": "string - contact phone number",
+          "attachments": "array - list of documents with name and url",
+          "status": "string - solicitation status"
+        }
+      },
+      "javascript_enabled": true,
+      "wait_for_selector": "body"
+    }
+  ],
+
+  "link_extraction": {
+    "url_pattern": "/solicitation/",
+    "selector": "a[href*='/solicitation/']",
+    "attribute": "href",
+    "max_links": 10
+  },
+
+  "max_workers": 3,
+  "rate_limit_seconds": 2.0,
+  "headless": false,
+
+  "output_format": "both",
+  "output_directory": "data/merx"
+}

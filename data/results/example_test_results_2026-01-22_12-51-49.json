@@ -1,0 +1,19 @@
+{
+  "website": "example_test",
+  "timestamp": "2026-01-22_12-51-49",
+  "total": 1,
+  "successful": 1,
+  "failed": 0,
+  "results": [
+    {
+      "success": true,
+      "url": "https://example.com",
+      "page_type": "directory",
+      "items": [],
+      "error": null,
+      "response_time_ms": 1185.9188079833984,
+      "links_found": 0,
+      "extracted_links": []
+    }
+  ]
+}

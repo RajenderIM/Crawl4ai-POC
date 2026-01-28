@@ -1,0 +1,57 @@
+{
+  "name": "merx_open_solicitations",
+  "domain": "www.merx.com",
+  "description": "MERX open government solicitations",
+
+  "seed_urls": [
+    "https://www.merx.com/public/solicitations/open"
+  ],
+
+  "pages": [
+    {
+      "page_type": "directory",
+      "url_pattern": "https://www.merx.com/public/solicitations/open*",
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {
+          "title": "a.search-result-title"
+        }
+      },
+      "javascript_enabled": true,
+      "wait_for_selector": "body",
+      "wait_timeout_seconds": 10
+    },
+
+    {
+      "page_type": "detail",
+      "url_pattern": "https://www.merx.com/public/solicitations/*",
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {
+          "title": "h1",
+          "bid_number": "span.solicitation-number",
+          "agency": "span.organization-name",
+          "closing_date": "span.closing-date",
+          "description": "div.solicitation-description"
+        }
+      },
+      "javascript_enabled": true,
+      "wait_for_selector": "body",
+      "wait_timeout_seconds": 10
+    }
+  ],
+
+  "link_extraction": {
+    "url_pattern": "/public/solicitations/",
+    "max_links": 10
+  },
+
+  "max_workers": 3,
+  "rate_limit_seconds": 2,
+  "request_timeout_seconds": 30,
+
+  "headless": false,
+
+  "output_format": "json",
+  "output_directory": "data/merx"
+}

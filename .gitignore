@@ -1,0 +1,28 @@
+# Minimal Git ignore (Python)
+############################
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test/ tooling caches
+.pytest_cache/
+.mypy_cache/
+
+# Environment files
+.env
+.env.*
+
+# IDE/editor settings
+.idea/
+.vscode/
+
+# OS-specific
+.DS_Store
+Thumbs.db

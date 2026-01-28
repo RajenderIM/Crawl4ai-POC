@@ -1,0 +1,6 @@
+crawl4ai
+aiohttp
+lxml
+pydantic
+openai
+python-dotenv

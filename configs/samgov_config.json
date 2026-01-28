@@ -1,0 +1,75 @@
+{
+  "name": "samgov_opportunities",
+  "domain": "sam.gov",
+  "description": "Active contract opportunities from SAM.gov",
+
+  "seed_urls": [
+    "https://sam.gov/search/?page=1&pageSize=25&sort=-modifiedDate&sfm%5Bstatus%5D%5Bis_active%5D=true",
+    "https://sam.gov/search/?page=2&pageSize=25&sort=-modifiedDate&sfm%5Bstatus%5D%5Bis_active%5D=true"
+  ],
+
+  "pages": [
+    {
+      "page_type": "directory",
+      "url_pattern": "https://sam.gov/search/*",
+      "javascript_enabled": true,
+      "wait_for_selector": "div.search-result-item",
+      "wait_timeout_seconds": 20,
+
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {
+          "title": "div.search-result-item h3",
+          "agency": "div.search-result-item .usa-tag",
+          "posted_date": "div.search-result-item .usa-date",
+          "link": "div.search-result-item a"
+        }
+      },
+
+      "pagination": {
+        "enabled": true,
+        "max_pages": 2,
+        "page_delay_seconds": 3
+      }
+    },
+
+    {
+      "page_type": "detail",
+      "url_pattern": "https://sam.gov/opp/*",
+      "javascript_enabled": true,
+      "wait_for_selector": "h1",
+      "wait_timeout_seconds": 20,
+
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {
+          "title": "h1",
+          "solicitation_id": "span[data-testid='opp-id']",
+          "agency": "span[data-testid='agency-name']",
+          "posted_date": "span[data-testid='posted-date']",
+          "response_deadline": "span[data-testid='response-deadline']",
+          "description": "div[data-testid='opp-description']",
+          "type": "span[data-testid='opp-type']",
+          "status": "span[data-testid='opp-status']"
+        }
+      }
+    }
+  ],
+
+  "link_extraction": {
+    "selector": "div.search-result-item a",
+    "attribute": "href",
+    "max_links": 10
+  },
+
+  "max_workers": 2,
+  "request_timeout_seconds": 40,
+  "rate_limit_seconds": 4,
+  "retry_attempts": 3,
+  "retry_delay_seconds": 10,
+
+  "headless": false,
+
+  "output_format": "json",
+  "output_directory": "data/samgov"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "example_test",
+  "domain": "example.com",
+  "description": "Test crawl",
+  "seed_urls": ["https://example.com"],
+  "pages": [
+    {
+      "page_type": "directory",
+      "url_pattern": "https://example.com",
+      "extraction": {
+        "method": "css_selector",
+        "css_selectors": {
+          "title": "h1",
+          "description": "p"
+        }
+      },
+      "javascript_enabled": false
+    }
+  ],
+  "max_workers": 2,
+  "rate_limit_seconds": 1,
+  "output_directory": "data/example",
+  "output_format": "json"
+}

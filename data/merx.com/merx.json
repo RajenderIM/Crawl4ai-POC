@@ -1,0 +1,87 @@
+[
+  {
+    "source_url": "https://www.merx.com/public/supplier/interception/view-notice/443845898761?origin=0",
+    "crawled_at": "2026-01-27T06:02:26.305421",
+    "data": [
+      {
+        "unique_number": "443845898761",
+        "title": "Opportunity Title Not Provided",
+        "description": "An action is required before access to this content is granted.",
+        "url": "https://www.merx.com/public/supplier/interception/view-notice/443845898761?origin=0",
+        "agency": "Not Provided",
+        "openDate": "Not Provided",
+        "closeDate": "Not Provided",
+        "dueDate": "Not Provided",
+        "error": false
+      }
+    ]
+  },
+  {
+    "source_url": "https://www.merx.com/public/supplier/interception/view-notice/443845898752?origin=0",
+    "crawled_at": "2026-01-27T06:02:26.935796",
+    "data": [
+      {
+        "unique_number": "443845898752",
+        "title": "Local - Saskatchewan",
+        "description": "You must Login or Sign Up for the subscription package Local - Saskatchewan to access this solicitation.",
+        "url": "https://www.merx.com/public/supplier/interception/view-notice/443845898752?origin=0",
+        "agency": "MERX",
+        "openDate": "",
+        "closeDate": "",
+        "dueDate": "",
+        "error": false
+      }
+    ]
+  },
+  {
+    "source_url": "https://www.merx.com/public/supplier/interception/view-notice/443845898742?origin=0",
+    "crawled_at": "2026-01-27T06:02:41.394472",
+    "data": [
+      {
+        "unique_number": "443845898742",
+        "title": "Not Found",
+        "description": "Not Found",
+        "url": "https://www.merx.com/public/supplier/interception/view-notice/443845898742?origin=0",
+        "agency": "",
+        "openDate": "",
+        "closeDate": "",
+        "dueDate": "",
+        "error": false
+      }
+    ]
+  },
+  {
+    "source_url": "https://www.merx.com/public/supplier/interception/view-notice/443845898753?origin=0",
+    "crawled_at": "2026-01-27T06:02:44.861938",
+    "data": [
+      {
+        "unique_number": "443845898753",
+        "title": "Opportunity Title Not Available",
+        "description": "An action is required before access to this content is granted.",
+        "url": "https://www.merx.com/public/supplier/interception/view-notice/443845898753?origin=0",
+        "agency": "Not Specified",
+        "openDate": "Not Specified",
+        "closeDate": "Not Specified",
+        "dueDate": "Not Specified",
+        "error": false
+      }
+    ]
+  },
+  {
+    "source_url": "https://www.merx.com/mbgov/solicitations/open-bids/Request-for-Pre-Qualification-3446-Video-Production-Services/0000312639?origin=0",
+    "crawled_at": "2026-01-27T06:02:53.075888",
+    "data": [
+      {
+        "unique_number": "0000312639",
+        "title": "Request for Pre-Qualification #3446 Video Production Services",
+        "description": "Manitoba Public Insurance is releasing this RFPQ to invite interested vendors to apply for inclusion on a prequalification list to potentially provide professional services related to the production of live-action and/or animated video content for broadcast and/or non-broadcast communications that support MPI\u2019s corporate priorities. MPI requires Vendors to provide the Services contemplated by this Procurement on an ad hoc basis, as such MPI has issued this two-stage Procurement process: Stage 1 \u2013 Establishes a list of a limited number of qualified Vendors to potentially provide Services to MPI. Only Vendors who have signed an Agreement will receive further notices of additional procurements of the Services. Stage 2 \u2013 When particular Services are required, MPI will issue a request to the Vendors, evaluate the responses received as outlined in the request, and award the Services to the Vendor with the highest ranked response to the request. MPI and the highest ranked Vendor will then enter into a statement of work under the Agreement for the Services. This process is more particularly described in Section 1.04 of Appendix B.2 \u2013 Material Disclosures, as more fully described in the RFPQ document. The final date for submissions is February 13, 2026. Other dates of significance are contained within the body of the RFPQ.",
+        "url": "https://www.merx.com/mbgov/solicitations/open-bids/Request-for-Pre-Qualification-3446-Video-Production-Services/0000312639?origin=0",
+        "agency": "Manitoba Public Insurance",
+        "openDate": "2026/01/26 02:27:37 PM CST",
+        "closeDate": "2026/02/13 04:30:00 PM CST",
+        "dueDate": "2026/02/13 04:30:00 PM CST",
+        "error": false
+      }
+    ]
+  }
+]
