@@ -1,42 +1,39 @@
 import asyncio
 import traceback
+import os
 
+from pipelines.listing_pipeline import run_listing_pipeline_stream
 from utils.config_loader import load_all_configs
-from utils.storage import ensure_dir, save_json
-from pipelines.listing_pipeline import run_listing_pipeline
-from pipelines.detail_pipeline import run_detail_pipeline
+from utils.storage import ensure_dir
+from pipelines.detail_pipeline import run_detail_pipeline_from_dir
 
 
 async def run_single_job(config: dict):
-    """
-    Run crawler for a single config file.
-    """
-
     site = config["site"]["domain"]
     job_name = config["site"]["name"]
 
     print(f"\n▶ Starting job: {job_name} ({site})")
 
+    listing_path = f"data/{site}/listing/links.ndjson"
+    detail_path = f"data/{site}/detail/details.ndjson"
 
-    # ---------- LISTING ----------
-    listing_data = await run_listing_pipeline(config)
+    ensure_dir(os.path.dirname(listing_path))
+    ensure_dir(os.path.dirname(detail_path))
 
-    ensure_dir(f"data/{site}/listing")
-    save_json(f"data/{site}/listing/links.json", listing_data)
-
-    print(f"✔ Listing completed: {len(listing_data['opportunityLinks'])} links found")
+    # ---------- LISTING (STREAMING) ----------
+    # await run_listing_pipeline_stream(config, listing_path)
 
 
-    # ---------- DETAIL ----------
-    detail_data = await run_detail_pipeline(
-        config,
-        listing_data["opportunityLinks"]
+    # ---------- DETAIL (STREAMING READ) ----------
+    await run_detail_pipeline_from_dir(
+        config=config,
+        listing_path=listing_path,
+        output_path=detail_path,
+        max_links=5  # limit for POC
     )
 
-    ensure_dir(f"data/{site}/detail")
-    save_json(f"data/{site}/detail/details.json", detail_data)
+    print("✔ Job completed")
 
-    print(f"✔ Detail completed: {len(detail_data)} records extracted")
 
 
 async def main():

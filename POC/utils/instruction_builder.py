@@ -84,17 +84,3 @@ Output Requirements:
 - Do NOT include explanations, comments, or additional fields
 
 """
-
-
-# def build_instruction(base: str, overrides: list | None = None) -> str:
-#     """
-#     Build final LLM instruction dynamically.
-#     """
-#     instruction = base.strip()
-#
-#     if overrides:
-#         instruction += "\n\nAdditional Rules:\n"
-#         for rule in overrides:
-#             instruction += f"- {rule}\n"
-#
-#     return instruction

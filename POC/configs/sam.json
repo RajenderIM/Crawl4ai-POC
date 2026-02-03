@@ -99,7 +99,7 @@
       "wait_for_selector": "div.solicitation-description",
       "wait_timeout_seconds": 15,
       "javascript_enabled": true,
-      "max_link": 10
+      "max_link": 2
     }
   ]
 }

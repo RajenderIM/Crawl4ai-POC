@@ -10,16 +10,34 @@ from crawl4ai import (
 from crawl4ai.extraction_strategy import LLMExtractionStrategy
 
 from models import OpportunityLinks
-from utils.merge import merge_listing_chunks
 from utils.instruction_builder import GENERIC_LISTING_INSTRUCTION
+from utils.storage import append_json_line
 
 
-async def run_listing_pipeline(config: dict) -> dict:
-    """
-    Crawl listing/directory pages and extract opportunity links.
-    """
+# ---------- helpers for cross-run deduplication ----------
 
+def load_seen_links(path: str) -> set:
+    if not os.path.exists(path):
+        return set()
+    with open(path, "r", encoding="utf-8") as f:
+        return set(json.load(f))
+
+
+def save_seen_links(path: str, links: set):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(sorted(links), f, indent=2)
+
+
+# ---------- main listing pipeline ----------
+
+async def run_listing_pipeline_stream(config: dict, output_path: str):
     page_cfg = next(p for p in config["pages"] if p["page_type"] == "listing")
+    domain = config["site"]["domain"]
+
+    # persistent dedupe index
+    seen_links_path = f"data/{domain}/listing/seen_links.json"
+    seen_links = load_seen_links(seen_links_path)
 
     llm_strategy = LLMExtractionStrategy(
         llm_config=LLMConfig(
@@ -43,12 +61,28 @@ async def run_listing_pipeline(config: dict) -> dict:
 
     browser_cfg = BrowserConfig(headless=True)
 
-    all_chunks = []
+    newly_added = 0
 
     async with AsyncWebCrawler(config=browser_cfg) as crawler:
-        for url in config["seed_urls"]:
-            result = await crawler.arun(url=url, config=crawl_cfg)
-            if result.success:
-                all_chunks.extend(json.loads(result.extracted_content))
+        for seed_url in config["seed_urls"]:
+            result = await crawler.arun(url=seed_url, config=crawl_cfg)
+            if not result.success or not result.extracted_content:
+                continue
 
-    return merge_listing_chunks(all_chunks)
+            chunks = json.loads(result.extracted_content)
+
+            for chunk in chunks:
+                for link in chunk.get("opportunityLinks", []):
+                    if not link or link in seen_links:
+                        continue
+
+                    append_json_line(output_path, {"url": link})
+                    seen_links.add(link)
+                    newly_added += 1
+
+                    print(f"➕ stored listing link: {link}")
+
+    # persist dedupe index at the end
+    save_seen_links(seen_links_path, seen_links)
+
+    print(f"✔ Listing done. New links added: {newly_added}")

@@ -55,7 +55,8 @@
 
       "wait_for_selector": "div.search-result-item",
       "wait_timeout_seconds": 15,
-      "javascript_enabled": true
+      "javascript_enabled": true,
+      "max_link": 10
     },
 
     {
@@ -96,7 +97,7 @@
 
       },
 
-      "wait_for_selector": "div.solicitation-description",
+      "wait_for_selector": "main.container_indent",
       "wait_timeout_seconds": 15,
       "javascript_enabled": true,
       "max_link": 10
